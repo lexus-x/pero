@@ -1,0 +1,52 @@
+# MDL Emergent Language — Configuration
+# ==========================================
+# Core insight: compression pressure alone drives language emergence
+
+environment:
+  grid_size: 12
+  num_rooms: 4
+  num_agents: 4
+  num_objects: 4  # red, blue, green, yellow
+  object_colors: ["red", "blue", "green", "yellow"]
+  view_radius: 2  # 5x5 local view
+  max_episode_steps: 50
+  num_envs_train: 10000
+  num_envs_eval: 1000
+
+agent:
+  obs_channels: 5  # walls, 4 object types
+  latent_dim: 64
+  hidden_dim: 128
+  num_actions: 5  # up, down, left, right, stay
+
+communication:
+  vocab_size: 8       # K: number of discrete symbols
+  msg_length: 4       # L: message length (number of symbols)
+  temperature_start: 2.0
+  temperature_end: 0.5
+  temperature_decay: 0.9995
+
+training:
+  num_episodes: 50000
+  batch_size: 256
+  lr_actor: 3e-4
+  lr_comm: 1e-3
+  beta: 1.0           # coordination reward weight
+  lambda_mdl: 0.5     # MDL compression weight
+  alpha_entropy: 0.1  # entropy regularization
+  gamma: 0.99
+  max_grad_norm: 1.0
+  seed: 42
+  device: "cpu"       # "cuda" if available
+  log_interval: 100
+  save_interval: 5000
+  eval_interval: 1000
+
+analysis:
+  topographic_samples: 500
+  zipf_min_samples: 1000
+
+output:
+  checkpoint_dir: "models/checkpoints"
+  log_dir: "models/logs"
+  analysis_dir: "analysis/results"
